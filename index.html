@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Life Sciences · Sem III Timetable</title>
+<title>Life Sciences · Sem IV Timetable</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
@@ -130,7 +130,7 @@
     margin: 0 0 20px;
   }
 
-  .track-toggle{ display:flex; gap:8px; margin-bottom: 26px; }
+  .track-toggle{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom: 26px; }
   .track-btn{
     font-family:'Inter', sans-serif;
     font-size:.76rem;
@@ -277,12 +277,10 @@
   .tag-theory{ background:rgba(155,138,251,.16); color:#b3a4ff; border-color:rgba(155,138,251,.35); }
   .tag-sec{ background:rgba(56,189,248,.16); color:#38bdf8; border-color:rgba(56,189,248,.35); }
   .tag-vac{ background:rgba(52,211,153,.16); color:#34d399; border-color:rgba(52,211,153,.35); }
-  .tag-aec{ background:rgba(251,113,133,.16); color:#fb7185; border-color:rgba(251,113,133,.35); }
+  .tag-chem{ background:#70d5ef; }
 
   .venue{ font-size:.72rem; color: var(--text-mid); }
 
-  .schedule.track-botany [data-track="zoology"]{ display:none; }
-  .schedule.track-zoology [data-track="botany"]{ display:none; }
 
   footer{ margin-top: 24px; padding-top:18px; border-top:1px solid var(--panel-border); }
   .legend{ display:flex; flex-wrap:wrap; gap:8px 18px; font-size:.72rem; color: var(--text-mid); }
@@ -292,6 +290,15 @@
     .page{ padding:20px 14px 40px; }
     h1{ font-size:1.9rem; }
     .slot-time{ flex-basis:48px; font-size:.62rem; }
+  }
+  .schedule [hidden]{ display:none; }
+  .opt[hidden] + .opt, .opt[hidden] ~ .opt:not([hidden]){ border:0; padding-top:0; }
+  .venue{ line-height:1.55; }
+  .slot-title{ overflow-wrap:anywhere; }
+  footer p{ font-size:.75rem; color:var(--text-mid); line-height:1.6; }
+  @media(max-width:500px){
+    .track-toggle{ display:grid; grid-template-columns:1fr 1fr; }
+    .track-btn{ min-height:40px; padding:6px; }
   }
 </style>
 </head>
@@ -314,7 +321,7 @@
   </div>
 
   <div class="hero-top">
-    <span class="eyebrow">Semester III</span>
+    <span class="eyebrow">Semester IV</span>
     <span class="live-clock" id="liveClock">—</span>
   </div>
   <h1>Life Sciences</h1>
@@ -324,320 +331,287 @@
     <button type="button" class="track-btn active" data-track="all">All</button>
     <button type="button" class="track-btn" data-track="botany">Botany DSE</button>
     <button type="button" class="track-btn" data-track="zoology">Zoology DSE</button>
+    <button type="button" class="track-btn" data-track="chemistry">Chemistry DSE</button>
   </div>
 
-  <div class="schedule track-all" id="scheduleRoot">
+  <div class="schedule" id="scheduleRoot">
 
-    <!-- MONDAY -->
     <section class="day-card" data-day="1" style="--accent:var(--mon)">
       <div class="day-head">
         <span class="day-name">Monday</span>
         <span class="day-wavelength">418 nm</span>
         <span class="today-chip">Today</span>
       </div>
-
-      <div class="slot" data-start="495" data-end="735">
-        <div class="slot-time"><span>08:15</span><span class="sep">–</span><span>12:15</span><span class="now-dot">Now</span></div>
+      <div class="slot" data-start="495" data-end="675">
+        <div class="slot-time"><span>08:15</span><span class="sep">–</span><span>11:15</span><span class="now-dot">Now</span></div>
         <div class="slot-body">
           <div class="opt">
-            <div class="slot-title">Zoology <span class="code">DSC-2</span></div>
-            <div class="slot-meta"><span class="tag tag-practical">Practical</span><span class="venue">Zool LS 2 · Lab 1 &amp; 2</span></div>
+            <div class="slot-title">Human Physiology <span class="code">DSC-2</span></div>
+            <div class="slot-meta"><span class="tag tag-practical">Practical</span><span class="venue">Labs 1 &amp; 2 · KD + OPS + AS</span></div>
           </div>
         </div>
       </div>
-
+      <div class="slot" data-start="675" data-end="735">
+        <div class="slot-time"><span>11:15</span><span class="sep">–</span><span>12:15</span><span class="now-dot">Now</span></div>
+        <div class="slot-body">
+          <div class="opt">
+            <div class="slot-title">Human Physiology <span class="code">DSC-2</span></div>
+            <div class="slot-meta"><span class="tag tag-practical">Practical</span><span class="venue">Labs 1 &amp; 2 · NC + AS + KD</span></div>
+          </div>
+        </div>
+      </div>
       <div class="slot" data-start="735" data-end="795">
         <div class="slot-time"><span>12:15</span><span class="sep">–</span><span>13:15</span><span class="now-dot">Now</span></div>
         <div class="slot-body">
-          <div class="opt" data-track="botany">
-            <div class="slot-title"><span class="track-tag tag-bot">BOT</span>Botany <span class="code">DSE-2</span></div>
-            <div class="slot-meta"><span class="tag tag-theory">Theory</span><span class="venue">Room – as per notice</span></div>
-          </div>
           <div class="opt" data-track="zoology">
-            <div class="slot-title"><span class="track-tag tag-zoo">ZOO</span>Zoology <span class="code">DSE-2</span></div>
+            <div class="slot-title"><span class="track-tag tag-zoo">ZOO</span>Cell Growth &amp; Regulation <span class="code">DSE-2</span></div>
             <div class="slot-meta"><span class="tag tag-theory">Theory</span><span class="venue">Room 28 · KD</span></div>
+          </div>
+          <div class="opt" data-track="botany">
+            <div class="slot-title"><span class="track-tag tag-bot">BOT</span>Industrial &amp; Environmental Microbiology <span class="code">DSE-2</span></div>
+            <div class="slot-meta"><span class="tag tag-theory">Theory</span><span class="venue">Lab 2 · AM</span></div>
+          </div>
+          <div class="opt" data-track="chemistry">
+            <div class="slot-title"><span class="track-tag tag-chem">CHEM</span>Chemistry of Polymers, Dyes &amp; Natural Products <span class="code">DSE-2</span></div>
+            <div class="slot-meta"><span class="tag tag-theory">Theory</span><span class="venue">Room 16 · PK</span></div>
           </div>
         </div>
       </div>
-
       <div class="slot" data-start="795" data-end="915">
         <div class="slot-time"><span>13:15</span><span class="sep">–</span><span>15:15</span><span class="now-dot">Now</span></div>
         <div class="slot-body">
           <div class="opt">
-            <div class="slot-title">Science and Society <span class="code">VAC-2</span></div>
-            <div class="slot-meta"><span class="tag tag-vac">VAC</span><span class="venue">R-107 (Temp.) · Sanjay tyagi</span></div>
+            <div class="slot-title">Value Addition Course <span class="code">Sem IV</span></div>
+            <div class="slot-meta"><span class="tag tag-vac">VAC</span><span class="venue">Room 4 · SN or Room 117 · SK</span></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- TUESDAY -->
     <section class="day-card" data-day="2" style="--accent:var(--tue)">
       <div class="day-head">
         <span class="day-name">Tuesday</span>
         <span class="day-wavelength">470 nm</span>
         <span class="today-chip">Today</span>
       </div>
-
-      <div class="slot" data-start="495" data-end="735">
-        <div class="slot-time"><span>08:15</span><span class="sep">–</span><span>12:15</span><span class="now-dot">Now</span></div>
+      <div class="slot" data-start="495" data-end="615">
+        <div class="slot-time"><span>08:15</span><span class="sep">–</span><span>10:15</span><span class="now-dot">Now</span></div>
         <div class="slot-body">
           <div class="opt">
-            <div class="slot-title">Botany <span class="code">DSC-2</span></div>
-            <div class="slot-meta"><span class="tag tag-practical">Practical</span><span class="venue">Botany Lab · Lab 1 &amp; 2</span></div>
+            <div class="slot-title">Ecology &amp; Evolution <span class="code">DSC-2</span></div>
+            <div class="slot-meta"><span class="tag tag-practical">Practical</span><span class="venue">Labs 1 &amp; 2 · AKM + TP + SP</span></div>
           </div>
         </div>
       </div>
-
+      <div class="slot" data-start="615" data-end="735">
+        <div class="slot-time"><span>10:15</span><span class="sep">–</span><span>12:15</span><span class="now-dot">Now</span></div>
+        <div class="slot-body">
+          <div class="opt">
+            <div class="slot-title">Ecology &amp; Evolution <span class="code">DSC-2</span></div>
+            <div class="slot-meta"><span class="tag tag-practical">Practical</span><span class="venue">Labs 1 &amp; 2 · AKM + TP + MMG</span></div>
+          </div>
+        </div>
+      </div>
       <div class="slot" data-start="735" data-end="795">
         <div class="slot-time"><span>12:15</span><span class="sep">–</span><span>13:15</span><span class="now-dot">Now</span></div>
         <div class="slot-body">
           <div class="opt">
-            <div class="slot-title">Statistics with R <span class="code">SEC-2</span></div>
-            <div class="slot-meta"><span class="tag tag-sec">SEC</span><span class="venue">CL-3 · Ms. Shivani</span></div>
+            <div class="slot-title">Apiculture <span class="code">SEC-2</span></div>
+            <div class="slot-meta"><span class="tag tag-sec">SEC</span><span class="venue">OPS</span></div>
           </div>
         </div>
       </div>
-
       <div class="slot" data-start="795" data-end="855">
         <div class="slot-time"><span>13:15</span><span class="sep">–</span><span>14:15</span><span class="now-dot">Now</span></div>
         <div class="slot-body">
           <div class="opt">
-            <div class="slot-title">Statistics with R <span class="code">SEC-2</span></div>
-            <div class="slot-meta"><span class="tag tag-sec">SEC</span><span class="venue">R-113 · Ms. Shivani</span></div>
+            <div class="slot-title">Apiculture <span class="code">SEC-2</span></div>
+            <div class="slot-meta"><span class="tag tag-sec">SEC</span><span class="venue">NC</span></div>
           </div>
         </div>
       </div>
-
       <div class="slot" data-start="855" data-end="915">
         <div class="slot-time"><span>14:15</span><span class="sep">–</span><span>15:15</span><span class="now-dot">Now</span></div>
         <div class="slot-body">
           <div class="opt">
-            <div class="slot-title">Science and Society <span class="code">VAC-2</span></div>
-            <div class="slot-meta"><span class="tag tag-vac">VAC</span><span class="venue">R-34 · Manju Yadav</span></div>
+            <div class="slot-title">Value Addition Course <span class="code">Sem IV</span></div>
+            <div class="slot-meta"><span class="tag tag-vac">VAC</span><span class="venue">Room 10 · LT or Room 16 · SS</span></div>
           </div>
         </div>
       </div>
     </section>
-<!-- WEDNESDAY -->
-<section class="day-card" data-day="3" style="--accent:var(--wed)">
+
+    <section class="day-card" data-day="3" style="--accent:var(--wed)">
   <div class="day-head">
     <span class="day-name">Wednesday</span>
     <span class="day-wavelength">530 nm</span>
     <span class="today-chip">Today</span>
   </div>
-
-  <div class="slot" data-start="555" data-end="615">
-    <div class="slot-time">
-      <span>09:15</span>
-      <span class="sep">–</span>
-      <span>10:15</span>
-      <span class="now-dot">Now</span>
-    </div>
-
-    <div class="slot-body">
-      <div class="opt">
-        <div class="slot-title">
-          Chemistry <span class="code">DSC-2</span>
-        </div>
-        <div class="slot-meta">
-          <span class="tag tag-theory">Theory</span>
-          <span class="venue">Room 1 · Dr. Avinash Sonkar</span>
+      <div class="slot" data-start="615" data-end="675">
+        <div class="slot-time"><span>10:15</span><span class="sep">–</span><span>11:15</span><span class="now-dot">Now</span></div>
+        <div class="slot-body">
+          <div class="opt">
+            <div class="slot-title">Chemistry <span class="code">DSC-2 · CCAH</span></div>
+            <div class="slot-meta"><span class="tag tag-theory">Theory</span><span class="venue">Room 4 · PM</span></div>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
-
-  <div class="slot" data-start="615" data-end="675">
-    <div class="slot-time">
-      <span>10:15</span>
-      <span class="sep">–</span>
-      <span>11:15</span>
-      <span class="now-dot">Now</span>
-    </div>
-
-    <div class="slot-body">
-      <div class="opt">
-        <div class="slot-title">
-          Zoology <span class="code">DSC-2</span>
-        </div>
-        <div class="slot-meta">
-          <span class="tag tag-theory">Theory</span>
-          <span class="venue">Room 28 · NC</span>
+      <div class="slot" data-start="675" data-end="735">
+        <div class="slot-time"><span>11:15</span><span class="sep">–</span><span>12:15</span><span class="now-dot">Now</span></div>
+        <div class="slot-body">
+          <div class="opt">
+            <div class="slot-title">Human Physiology <span class="code">DSC-2</span></div>
+            <div class="slot-meta"><span class="tag tag-theory">Theory</span><span class="venue">Room 28 · AS</span></div>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
-
-  <div class="slot" data-start="675" data-end="735">
-    <div class="slot-time">
-      <span>11:15</span>
-      <span class="sep">–</span>
-      <span>12:15</span>
-      <span class="now-dot">Now</span>
-    </div>
-
-    <div class="slot-body">
-      <div class="opt">
-        <div class="slot-title">
-          Hindi-B <span class="code">AEC-2 · Grp 1</span>
-        </div>
-        <div class="slot-meta">
-          <span class="tag tag-aec">AEC</span>
-          <span class="venue">R-18 · Dr. Abhinav</span>
+      <div class="slot" data-start="735" data-end="795">
+        <div class="slot-time"><span>12:15</span><span class="sep">–</span><span>13:15</span><span class="now-dot">Now</span></div>
+        <div class="slot-body">
+          <div class="opt" data-track="zoology">
+            <div class="slot-title"><span class="track-tag tag-zoo">ZOO</span>Cell Growth &amp; Regulation <span class="code">DSE-2</span></div>
+            <div class="slot-meta"><span class="tag tag-theory">Theory</span><span class="venue">Room 28 · KD</span></div>
+          </div>
+          <div class="opt" data-track="chemistry">
+            <div class="slot-title"><span class="track-tag tag-chem">CHEM</span>Chemistry of Polymers, Dyes &amp; Natural Products <span class="code">DSE-2</span></div>
+            <div class="slot-meta"><span class="tag tag-theory">Theory</span><span class="venue">Lab 2 · PK</span></div>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
-
-  <!-- CHEMISTRY PRACTICAL -->
-  <div class="slot" data-start="795" data-end="1035">
-    <div class="slot-time">
-      <span>13:15</span>
-      <span class="sep">–</span>
-      <span>17:15</span>
-      <span class="now-dot">Now</span>
-    </div>
-
-    <div class="slot-body">
-      <div class="opt">
-        <div class="slot-title">
-          Chemistry <span class="code">DSC-2</span>
-        </div>
-        <div class="slot-meta">
-          <span class="tag tag-practical">Practical</span>
-          <span class="venue">Chemistry Lab · Lab 1 &amp; 2</span>
+      <div class="slot" data-start="795" data-end="1035">
+        <div class="slot-time"><span>13:15</span><span class="sep">–</span><span>17:15</span><span class="now-dot">Now</span></div>
+        <div class="slot-body">
+          <div class="opt">
+            <div class="slot-title">Chemistry <span class="code">DSC-2 · CCAH</span></div>
+            <div class="slot-meta"><span class="tag tag-practical">Practical</span><span class="venue">Lab 1 · AS + SN + SK</span></div>
+          </div>
         </div>
       </div>
-    </div>
-  </div>
+    </section>
 
-</section>
-
-    <!-- THURSDAY -->
     <section class="day-card" data-day="4" style="--accent:var(--thu)">
       <div class="day-head">
         <span class="day-name">Thursday</span>
         <span class="day-wavelength">580 nm</span>
         <span class="today-chip">Today</span>
       </div>
-
-      <div class="slot" data-start="615" data-end="675">
-        <div class="slot-time"><span>10:15</span><span class="sep">–</span><span>11:15</span><span class="now-dot">Now</span></div>
+      <div class="slot" data-start="555" data-end="615">
+        <div class="slot-time"><span>09:15</span><span class="sep">–</span><span>10:15</span><span class="now-dot">Now</span></div>
         <div class="slot-body">
           <div class="opt">
-            <div class="slot-title">Botany <span class="code">DSC-2</span></div>
-            <div class="slot-meta"><span class="tag tag-theory">Theory</span><span class="venue">Room – as per notice</span></div>
+            <div class="slot-title">Ecology &amp; Evolution <span class="code">DSC-2</span></div>
+            <div class="slot-meta"><span class="tag tag-theory">Theory</span><span class="venue">Lab 2 · TPS</span></div>
           </div>
         </div>
       </div>
-
-      <div class="slot" data-start="675" data-end="735">
-        <div class="slot-time"><span>11:15</span><span class="sep">–</span><span>12:15</span><span class="now-dot">Now</span></div>
-        <div class="slot-body">
-          <div class="opt">
-            <div class="slot-title">Chemistry <span class="code">DSC-2</span></div>
-            <div class="slot-meta"><span class="tag tag-theory">Theory</span><span class="venue">Room – as per notice</span></div>
-          </div>
-        </div>
-      </div>
-
       <div class="slot" data-start="735" data-end="795">
         <div class="slot-time"><span>12:15</span><span class="sep">–</span><span>13:15</span><span class="now-dot">Now</span></div>
         <div class="slot-body">
-          <div class="opt" data-track="botany">
-            <div class="slot-title"><span class="track-tag tag-bot">BOT</span>Botany <span class="code">DSE-2</span></div>
-            <div class="slot-meta"><span class="tag tag-theory">Theory</span><span class="venue">Room – as per notice</span></div>
-          </div>
           <div class="opt" data-track="zoology">
-            <div class="slot-title"><span class="track-tag tag-zoo">ZOO</span>Zoology <span class="code">DSE-2</span></div>
+            <div class="slot-title"><span class="track-tag tag-zoo">ZOO</span>Cell Growth &amp; Regulation <span class="code">DSE-2</span></div>
             <div class="slot-meta"><span class="tag tag-theory">Theory</span><span class="venue">Room 28 · KD</span></div>
+          </div>
+          <div class="opt" data-track="botany">
+            <div class="slot-title"><span class="track-tag tag-bot">BOT</span>Industrial &amp; Environmental Microbiology <span class="code">DSE-2</span></div>
+            <div class="slot-meta"><span class="tag tag-theory">Theory</span><span class="venue">Lab 1 · MMG</span></div>
           </div>
         </div>
       </div>
-
       <div class="slot" data-start="795" data-end="855">
         <div class="slot-time"><span>13:15</span><span class="sep">–</span><span>14:15</span><span class="now-dot">Now</span></div>
         <div class="slot-body">
           <div class="opt">
-            <div class="slot-title">Statistics with R <span class="code">SEC-2</span></div>
-            <div class="slot-meta"><span class="tag tag-sec">SEC</span><span class="venue">R-116 · Ms. Shivani</span></div>
+            <div class="slot-title">Apiculture <span class="code">SEC-2</span></div>
+            <div class="slot-meta"><span class="tag tag-sec">SEC</span><span class="venue">KD</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="slot" data-start="855" data-end="915">
+        <div class="slot-time"><span>14:15</span><span class="sep">–</span><span>15:15</span><span class="now-dot">Now</span></div>
+        <div class="slot-body">
+          <div class="opt">
+            <div class="slot-title">Apiculture <span class="code">SEC-2</span></div>
+            <div class="slot-meta"><span class="tag tag-sec">SEC</span><span class="venue">OPS</span></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- FRIDAY -->
     <section class="day-card" data-day="5" style="--accent:var(--fri)">
       <div class="day-head">
         <span class="day-name">Friday</span>
         <span class="day-wavelength">650 nm</span>
         <span class="today-chip">Today</span>
       </div>
-
-    
+      <div class="slot" data-start="495" data-end="555">
+        <div class="slot-time"><span>08:15</span><span class="sep">–</span><span>09:15</span><span class="now-dot">Now</span></div>
+        <div class="slot-body">
+          <div class="opt" data-track="zoology">
+            <div class="slot-title"><span class="track-tag tag-zoo">ZOO</span>Cell Growth &amp; Regulation <span class="code">DSE-2</span></div>
+            <div class="slot-meta"><span class="tag tag-practical">Practical</span><span class="venue">Labs 1 &amp; 2 · KD + AS</span></div>
+          </div>
+        </div>
       </div>
-
+      <div class="slot" data-start="555" data-end="615">
+        <div class="slot-time"><span>09:15</span><span class="sep">–</span><span>10:15</span><span class="now-dot">Now</span></div>
+        <div class="slot-body">
+          <div class="opt" data-track="zoology">
+            <div class="slot-title"><span class="track-tag tag-zoo">ZOO</span>Cell Growth &amp; Regulation <span class="code">DSE-2</span></div>
+            <div class="slot-meta"><span class="tag tag-practical">Practical</span><span class="venue">Labs 1 &amp; 2 · KD + NC</span></div>
+          </div>
+        </div>
+      </div>
       <div class="slot" data-start="615" data-end="675">
         <div class="slot-time"><span>10:15</span><span class="sep">–</span><span>11:15</span><span class="now-dot">Now</span></div>
         <div class="slot-body">
           <div class="opt">
-            <div class="slot-title">Botany <span class="code">DSC-2</span></div>
-            <div class="slot-meta"><span class="tag tag-theory">Theory</span><span class="venue">Room – as per notice</span></div>
+            <div class="slot-title">Ecology &amp; Evolution <span class="code">DSC-2</span></div>
+            <div class="slot-meta"><span class="tag tag-theory">Theory</span><span class="venue">Lab 2 · AKM</span></div>
           </div>
         </div>
       </div>
-
       <div class="slot" data-start="675" data-end="735">
         <div class="slot-time"><span>11:15</span><span class="sep">–</span><span>12:15</span><span class="now-dot">Now</span></div>
         <div class="slot-body">
           <div class="opt">
-            <div class="slot-title">Zoology <span class="code">DSC-2</span></div>
-            <div class="slot-meta"><span class="tag tag-theory">Theory</span><span class="venue">Room 28 · AS</span></div>
+            <div class="slot-title">Human Physiology <span class="code">DSC-2</span></div>
+            <div class="slot-meta"><span class="tag tag-theory">Theory</span><span class="venue">Room 28 · OPS</span></div>
           </div>
         </div>
       </div>
-
       <div class="slot" data-start="735" data-end="795">
         <div class="slot-time"><span>12:15</span><span class="sep">–</span><span>13:15</span><span class="now-dot">Now</span></div>
         <div class="slot-body">
           <div class="opt">
-            <div class="slot-title">Hindi-B <span class="code">AEC-2 · Grp 1</span></div>
-            <div class="slot-meta"><span class="tag tag-aec">AEC</span><span class="venue">R-18 · Dr. Abhinav</span></div>
+            <div class="slot-title">Chemistry <span class="code">DSC-2 · CCAH</span></div>
+            <div class="slot-meta"><span class="tag tag-theory">Theory</span><span class="venue">Room 105 · SS</span></div>
           </div>
         </div>
       </div>
-
-      <div class="slot" data-start="795" data-end="1035" data-track="botany">
+      <div class="slot" data-start="795" data-end="1035">
         <div class="slot-time"><span>13:15</span><span class="sep">–</span><span>17:15</span><span class="now-dot">Now</span></div>
         <div class="slot-body">
-          <div class="opt">
-            <div class="slot-title"><span class="track-tag tag-bot">BOT</span>Botany <span class="code">DSE-2</span></div>
-            <div class="slot-meta"><span class="tag tag-practical">Practical</span><span class="venue">Botany Lab · Lab 1 &amp; 2</span></div>
+          <div class="opt" data-track="botany">
+            <div class="slot-title"><span class="track-tag tag-bot">BOT</span>Industrial &amp; Environmental Microbiology <span class="code">DSE-2</span></div>
+            <div class="slot-meta"><span class="tag tag-practical">Practical</span><span class="venue">Lab 2 · AKM (13:15–15:15), MMG (15:15–17:15)</span></div>
           </div>
-        </div>
-      </div>
-
-      <div class="slot" data-start="795" data-end="915" data-track="zoology">
-        <div class="slot-time"><span>13:15</span><span class="sep">–</span><span>15:15</span><span class="now-dot">Now</span></div>
-        <div class="slot-body">
-          <div class="opt">
-            <div class="slot-title"><span class="track-tag tag-zoo">ZOO</span>Zoology <span class="code">DSE-2</span></div>
-            <div class="slot-meta"><span class="tag tag-practical">Practical</span><span class="venue">Lab 1 · AS / KD</span></div>
+          <div class="opt" data-track="chemistry">
+            <div class="slot-title"><span class="track-tag tag-chem">CHEM</span>Chemistry of Polymers, Dyes &amp; Natural Products <span class="code">DSE-2</span></div>
+            <div class="slot-meta"><span class="tag tag-practical">Practical</span><span class="venue">Lab 2 · PK</span></div>
           </div>
         </div>
       </div>
     </section>
-
   </div>
 
   <footer>
+    <p><b>CCAH</b> · Chemistry of Carboxylic Acids &amp; Derivatives, Amines and Heterocycles</p>
+    <p>For VAC, attend the room assigned to your group. Apiculture rooms are not listed on the timetable.</p>
     <div class="legend">
       <span><b>DSC</b> Discipline Specific Core</span>
       <span><b>DSE</b> Discipline Specific Elective</span>
       <span><b>SEC</b> Skill Enhancement Course</span>
       <span><b>VAC</b> Value Addition Course</span>
-      <span><b>AEC</b> Ability Enhancement Course</span>
     </div>
   </footer>
 
@@ -649,18 +623,16 @@
   var dayCards = document.querySelectorAll('.day-card');
   var slots = document.querySelectorAll('.slot[data-start]');
   var trackBtns = document.querySelectorAll('.track-btn');
-  var root = document.getElementById('scheduleRoot');
-
-  function fmtTime(d){
-    return d.toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'});
-  }
+  var india = new Intl.DateTimeFormat('en-GB', {
+    timeZone:'Asia/Kolkata', weekday:'short', hour:'2-digit', minute:'2-digit', hourCycle:'h23'
+  });
 
   function tick(){
-    var now = new Date();
-    var day = now.getDay();
-    var mins = now.getHours()*60 + now.getMinutes();
-    var dayName = now.toLocaleDateString('en-IN', {weekday:'short'});
-    clockEl.textContent = dayName + ' · ' + fmtTime(now);
+    var parts = {};
+    india.formatToParts(new Date()).forEach(function(p){ parts[p.type] = p.value; });
+    var day = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].indexOf(parts.weekday);
+    var mins = Number(parts.hour)*60 + Number(parts.minute);
+    clockEl.textContent = parts.weekday + ' · ' + parts.hour + ':' + parts.minute + ' IST';
 
     dayCards.forEach(function(card){
       var cardDay = Number(card.dataset.day);
@@ -680,13 +652,26 @@
   tick();
   setInterval(tick, 30000);
 
-  trackBtns.forEach(function(btn){
-    btn.addEventListener('click', function(){
-      trackBtns.forEach(function(b){ b.classList.remove('active'); });
-      btn.classList.add('active');
-      root.className = 'schedule track-' + btn.dataset.track;
+  function selectTrack(track){
+    trackBtns.forEach(function(btn){
+      var selected = btn.dataset.track === track;
+      btn.classList.toggle('active', selected);
+      btn.setAttribute('aria-pressed', String(selected));
     });
+    slots.forEach(function(slot){
+      var visible = false;
+      slot.querySelectorAll('.opt').forEach(function(opt){
+        opt.hidden = track !== 'all' && !!opt.dataset.track && opt.dataset.track !== track;
+        if (!opt.hidden) visible = true;
+      });
+      slot.hidden = !visible;
+    });
+  }
+
+  trackBtns.forEach(function(btn){
+    btn.addEventListener('click', function(){ selectTrack(btn.dataset.track); });
   });
+  selectTrack('all');
 })();
 </script>
 </body>
