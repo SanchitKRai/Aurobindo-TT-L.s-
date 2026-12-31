@@ -1,3 +1,4 @@
+import InstallApp from './InstallApp'
 import { useEffect, useRef, useState } from 'react'
 import type { PointerEvent, ReactNode } from 'react'
 
@@ -212,7 +213,10 @@ export default function App() {
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#b9c3f8] bg-[#e9edff] px-3 py-1.5 font-mono text-xs font-semibold tracking-widest text-[#213cb3]"><Icon name="spark" size={13} /> B.SC. <span aria-hidden="true">/</span> SEMESTER IV</div>
             <h1 id="hero-title" className="font-display text-[clamp(3.45rem,9vw,7.75rem)] leading-[.82] font-bold tracking-[-.087em]">Life<br /><span className="text-cobalt">Sciences<span className="text-[#ff705b]">.</span></span></h1>
             <p className="mt-6 max-w-[390px] text-base leading-relaxed text-[#4f4c49] sm:text-lg">Your weekly timetable for lectures, labs, and electives. Find your next class, room, and faculty at a glance.</p>
-            <a href="#schedule" className="mt-6 inline-flex min-h-12 items-center gap-4 rounded-[9px] border border-ink bg-ink px-4 text-sm font-semibold text-white shadow-[3px_3px_0_#ff705b] transition-transform motion-safe:hover:-translate-y-0.5">Explore timetable <Icon name="down" size={17} /></a>
+            <div className="mt-6 flex flex-wrap items-center gap-4">
+              <a href="#schedule" className="inline-flex min-h-12 items-center gap-4 rounded-[9px] border border-ink bg-ink px-4 text-sm font-semibold text-white shadow-[3px_3px_0_#ff705b] transition-transform motion-safe:hover:-translate-y-0.5">Explore timetable <Icon name="down" size={17} /></a>
+              <InstallApp />
+            </div>
           </div>
           <CalendarArt />
         </section>
