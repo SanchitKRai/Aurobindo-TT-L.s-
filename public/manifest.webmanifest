@@ -1,0 +1,25 @@
+{
+  "id": "/",
+  "name": "Life Sciences Timetable · Sri Aurobindo College",
+  "short_name": "Timetable",
+  "description": "Semester IV classes, rooms and faculty at Sri Aurobindo College.",
+  "start_url": "/#schedule",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#f8f4eb",
+  "theme_color": "#f8f4eb",
+  "icons": [
+    {
+      "src": "/calendar-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/calendar-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
